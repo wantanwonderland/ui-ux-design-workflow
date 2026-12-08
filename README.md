@@ -7,10 +7,12 @@ Use this skill to design or review a site, app or feature. It reads your require
 With Node.js 22.20 or newer, npm and Git installed, run this command in a terminal or ask Codex to run it for you.
 
 ```sh
-npx --yes github:wantanwonderland/ui-ux-design-workflow
+npx --yes --allow-git=root github:wantanwonderland/ui-ux-design-workflow
 ```
 
 This installs the workflow and 38 specialists for your Codex account across projects. They cover interface design, accessibility, customer research, marketing copy and web animation. The workflow selects specialists for the task. For example, it uses animation when movement helps someone understand the subject or complete an action.
+
+The `--allow-git=root` option lets npm fetch the named GitHub package for this run. npm 12 disables Git dependencies by default. [npm configuration](https://docs.npmjs.com/cli/v12/using-npm/config/#allow-git)
 
 The installer keeps skills you already have and uses the standard skills CLI to add the missing ones. Each new specialist comes from a specific GitHub commit. To preview all the skill names and sources, append `--list` to the command. [Team skill sources](team-skills.json)
 

@@ -63,7 +63,8 @@ export async function skillsAwaitingApproval(groups, approval) {
       terminal.close();
     }
   } else {
-    console.log(`After reviewing, confirm this set with --approve-review=${token} on the same command.`);
+    console.log('An interactive terminal is unavailable. If running from Codex, ask the user once whether to include the listed skills.');
+    console.log(`After the user approves these reports, rerun the same command with --approve-review=${token}.`);
   }
   return new Set(findings.map(({ name }) => name));
 }
