@@ -1,6 +1,6 @@
 # Web animation
 
-Use this guide when the chosen message or task calls for artwork that changes over time, from an illustrated explanation to a character responding to input or an object the visitor can inspect in 3D. Once the copy and action are clear, a fast form or a plain reading task can proceed directly to wireframing.
+Use this guide when the chosen message or task calls for artwork that changes over time, from an illustrated explanation to a character responding to input or an object the visitor can inspect in 3D. A fast form or a plain reading task may need only immediate feedback.
 
 ## Before the wireframe
 

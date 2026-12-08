@@ -2,7 +2,7 @@
 
 Use `$ui-ux-design-workflow` to review a user journey, choose a distinctive first view that serves the visitor, design a wireframe with its rationale, or build from an approved design.
 
-[Workflow diagram](#how-the-workflow-works) · [Animation choices](#when-codex-uses-animation) · [Design and review choices](#design-build-and-review-choices) · [Skills by stage](#skills-by-stage)
+[Workflow diagram](#how-the-workflow-works) · [Visual reference research](#required-visual-reference-research) · [Animation choices](#when-codex-uses-animation) · [Design and review choices](#design-build-and-review-choices) · [Skills by stage](#skills-by-stage)
 
 ## Install in Codex
 
@@ -28,7 +28,7 @@ On your next turn, type `$ui-ux-design-workflow` to select it. Try it on a concr
 
 Read the requirements to identify the audience, the task and an observable sign of success. In an existing product, follow the routes, components and handlers in the code to see where each action leads and what the user’s role permits. Exercise the current flow when it runs. For a new product, the brief describes the proposed journey.
 
-On a redesign, start with the live first view. Identify something visitors can already recognize and a concrete reason to change it. For a new design, start with the visitor’s situation and the material the project can show. Codex chooses specialists for each decision. Dotted arrows mark optional help.
+On a redesign, start with the live first view. Identify something visitors can already recognize and a concrete reason to change it. For a new design, start with the visitor’s situation and the material the project can show. Every open visual direction goes through the competitor check and all three design libraries. Dotted arrows mark optional help.
 
 ```mermaid
 ---
@@ -41,12 +41,13 @@ config:
 ---
 flowchart TD
     accTitle: Skill choices from the brief to the deliverable
-    accDescr: Reviews and focused fixes take short paths. New designs compare equivalent competitor screens, consider the visitor’s first impression, select copy skills, then decide whether motion helps. Open directions compare rendered compositions with the current screen before rollout.
-    task["<b>Trace the task</b><br/>ui-ux-design-workflow<br/><b>Specific UX or stack question</b><br/>ui-ux-pro-max"]
+    accDescr: Reviews and approved targets take short paths. For an open visual direction, the competitor check leads directly to Hallmark, UI UX Pro Max and Design Taste Frontend. After inspecting two library visuals, Codex chooses copy and optional motion, designs the screen and checks the result.
+    task["<b>Trace the visitor’s task</b><br/>What brought them here?<br/>ui-ux-design-workflow<br/><b>Specific UX or stack question</b><br/>ui-ux-pro-max"]
     task -->|Review| review["<b>Review the live screen</b><br/>Flow and first impression<br/>better-interface<br/>Code diff → interface-review"]
-    task -->|New or revised design| compare["<b>Compare the same task</b><br/>ui-ux-design-workflow<br/>Check competitors’ flow, layout and copy"]
-    task -->|Fix or approved build| fix["<b>Resume at the open decision</b><br/>For a supplied target<br/>build-design<br/>Fix and retest"]
-    compare --> arrival["<b>Take the visitor’s point of view</b><br/>What would they notice first?<br/>Choose evidence they can see"]
+    task -->|Open visual direction| compare["<b>Compare the same task</b><br/>ui-ux-design-workflow<br/>Check competitors’ flow, layout and copy"]
+    task -->|Fixed target or bounded fix| fix["<b>Resume at the open decision</b><br/>For a supplied target<br/>build-design<br/>Fix and retest"]
+    compare --> libraries["<b>Required visual research</b><br/>hallmark<br/>ui-ux-pro-max<br/>design-taste-frontend<br/>Inspect at least two visuals"]
+    libraries --> arrival["<b>Choose what the visitor sees first</b><br/>What visible evidence answers their question?"]
     arrival -.->|Audience evidence| pov["customer-research<br/><b>Attention or trust hypothesis</b><br/>marketing-psychology"]
     arrival --> copy["<b>Position an offer</b><br/>product-marketing<br/><b>Write its call to action</b><br/>copywriting<br/><b>In-product instructions</b><br/>better-writing"]
     copy -.->|Defined conversion event| evidence["cro"]
@@ -60,7 +61,9 @@ flowchart TD
 
 Before a new or revised wireframe, compare two direct competitors when practical. Look at the same decision in each product. Where does the user start and finish? Where does the action appear, and what do its words promise? For example, if a booking button opens a slot picker, **Choose a time** describes the next step. **Booking confirmed** belongs after the reservation succeeds. Hand over the wireframe with the evidence behind the choices. [Competitor design check](https://github.com/wantanwonderland/ui-ux-design-workflow/blob/main/skills/ui-ux-design-workflow/references/competitor-design-check.md) · [Content decisions](https://github.com/wantanwonderland/ui-ux-design-workflow/blob/main/skills/ui-ux-design-workflow/references/content-decisions.md)
 
-A competitor can show how a page earns attention. The project needs its own answer. For example, a publisher comparing reading apps might see that a competitor leads with a portrait of its author. A local archive might instead lead with a recognizable street photograph from its collection. Both choices can help the visitor decide whether to read on. Use customer evidence when available and label the predicted response. [First impressions and visual direction](https://github.com/wantanwonderland/ui-ux-design-workflow/blob/main/skills/ui-ux-design-workflow/references/first-impressions.md)
+### Required visual reference research
+
+Before wireframing an open direction, consult all three libraries. Use the visitor’s question to select a Hallmark theme, a UI UX Pro Max style or layout pattern, and a Design Taste Frontend composition or section. Link one named example from each and inspect at least two different library examples as images or rendered pages. Record a visible choice to adapt and one to leave behind. For example, a directory could use an editorial index’s aligned names and locations while keeping its own compact heading so the first listing stays visible. If a library is missing locally, use its pinned public source. If any library is inaccessible or fewer than two visuals can be inspected, name the gap and keep the direction provisional. [Visual research guide and pinned libraries](https://github.com/wantanwonderland/ui-ux-design-workflow/blob/main/skills/ui-ux-design-workflow/references/first-impressions.md#consult-the-three-libraries)
 
 ### When Codex uses animation
 
@@ -95,7 +98,7 @@ Carry the trigger, controls and reduced-motion behavior into the wireframe. Choo
 
 ### Design, build and review choices
 
-Choose one visual lead for the surface. A preference such as “show the product” chooses a subject and leaves room to explore the composition. Use a supplied or approved visual target directly. An asterisk (\*) marks a skill supplied by the Codex setup or a connected plugin.
+After consulting the three libraries, choose one visual lead for the surface. A preference such as “show the product” chooses a subject and leaves room to explore the composition. Build directly from an approved visual target. A focused fix enters reference research only when it opens a visual decision. An asterisk (\*) marks a skill supplied by the Codex setup or a connected plugin.
 
 ```mermaid
 ---
@@ -108,11 +111,12 @@ config:
 ---
 flowchart TD
     accTitle: Design, implementation and verification skill choices
-    accDescr: Choose a visual lead or an approved target. Open visual directions compare two or three renders and production where available. Keep the stronger composition or revise and render again. Review the first view and running journey, then choose a focused specialist.
+    accDescr: An open direction goes from competitor comparison through all three visual libraries before choosing a lead or creating a concept. Substantial designs compare two or three compositions with production where available. Approved targets go directly to implementation. Both paths verify the result.
     start["<b>What does the wireframe or build need?</b>"]
-    start -->|Choose one visual lead| lead["<b>Operational UI</b><br/>interface-design<br/><b>New website</b><br/>hallmark or<br/>design-taste-frontend<br/><b>Design or refinement</b><br/>impeccable*<br/><b>Fallback</b><br/>frontend-design*"]
-    start -->|Need a visual reference| concept["<b>New web concept</b><br/>frontend-app-builder<br/>with imagegen*<br/><b>Website section</b><br/>imagegen-frontend-web<br/><b>Mobile screen</b><br/>imagegen-frontend-mobile"]
-    start -->|Use a design source| target["<b>Implement an approved target</b><br/>build-design<br/><b>Editable Figma frames</b><br/>figma-use*<br/>+ figma-generate-design*<br/><b>Build from Figma</b><br/>figma-design-to-code*<br/><b>Stitch design tokens</b><br/>design-md"]
+    start -->|Open direction| refs["<b>After the competitor check</b><br/>hallmark<br/>ui-ux-pro-max<br/>design-taste-frontend<br/>Review the library visuals"]
+    refs -->|Choose one visual lead| lead["<b>Operational UI</b><br/>interface-design<br/><b>New website</b><br/>hallmark or<br/>design-taste-frontend<br/><b>Design or refinement</b><br/>impeccable*<br/><b>Fallback</b><br/>frontend-design*"]
+    refs -.->|Create a concept if needed| concept["<b>New web concept</b><br/>frontend-app-builder<br/>with imagegen*<br/><b>Website section</b><br/>imagegen-frontend-web<br/><b>Mobile screen</b><br/>imagegen-frontend-mobile<br/><b>Editable Figma frames</b><br/>figma-use*<br/>+ figma-generate-design*"]
+    start -->|Approved target| target["<b>Implement the target</b><br/>build-design<br/><b>Build from Figma</b><br/>figma-design-to-code*<br/><b>Stitch design tokens</b><br/>design-md"]
     lead --> options["<b>Open visual direction</b><br/>Compare 2–3 compositions<br/>Same content and action<br/>Include the current screen"]
     concept --> options
     options --> check
@@ -123,7 +127,7 @@ flowchart TD
     check -->|Code review| code["<b>Web UI guidelines</b><br/>web-design-guidelines<br/><b>Regressions in a change</b><br/>interface-review"]
 ```
 
-Before extending a redesign, view the proposed screen beside production at the same desktop and phone widths. What would someone recognize with the logo covered? Can they see the next action? If the proposal loses a useful cue or looks better only because its sample content is richer, revise and render it again or keep the stronger current screen. Hand over the selected view with the reason. For a prototype or build, also exercise the primary journey and a recovery state with keyboard or touch. A design review can predict a response. What customers remember or prefer takes observation.
+Before extending a redesign, view the proposed screen beside production at the same desktop and phone widths. What would someone recognize with the logo covered? Can they see the next action? If the proposal loses a useful cue or looks better only because its sample content is richer, revise and render it again or keep the stronger current screen. Hand over the selected view with its reference links and the visible reason it suits the visitor. For a prototype or build, also exercise the primary journey and a recovery state with keyboard or touch. A design review can predict a response. What customers remember or prefer takes observation.
 
 ## Updates
 
@@ -149,14 +153,14 @@ For a workflow-only setup without Node.js, paste this into a Codex chat.
 
 ## Skills by stage
 
-The team installation includes the coordinating workflow and 38 specialists. Codex selects the skills that fit the decision at hand and can perform a step directly if a specialist is unavailable. Each specialist name links to the instructions at the revision used by the installer. [Installer manifest](https://github.com/wantanwonderland/ui-ux-design-workflow/blob/main/team-skills.json)
+The team installation includes the coordinating workflow and 38 specialists. Hallmark, UI UX Pro Max and Design Taste Frontend supply the mandatory reference research for open directions. Codex selects other specialists for the decision at hand. Each specialist name links to the instructions at the revision used by the installer. [Installer manifest](https://github.com/wantanwonderland/ui-ux-design-workflow/blob/main/team-skills.json)
 
 ### Discovery and copy
 
 | Skill | When the workflow uses it |
 | --- | --- |
-| [ui-ux-design-workflow](https://github.com/wantanwonderland/ui-ux-design-workflow/blob/main/skills/ui-ux-design-workflow/SKILL.md) | Trace the task, compare competitor and current screens, and select a first view grounded in the visitor’s situation. |
-| [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/ad81b313fe9708039bde40a286605540bab736e9/.claude/skills/ui-ux-pro-max/SKILL.md) | Resolve a specific UX, responsive layout or implementation question once the product and audience are clear. |
+| [ui-ux-design-workflow](https://github.com/wantanwonderland/ui-ux-design-workflow/blob/main/skills/ui-ux-design-workflow/SKILL.md) | Trace the task, compare competitor screens, consult the three visual libraries and select a first view grounded in the visitor’s situation. |
+| [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/ad81b313fe9708039bde40a286605540bab736e9/.claude/skills/ui-ux-pro-max/SKILL.md) | Look up a style or layout pattern for each open visual direction. Also use it for specific UX, responsive layout or implementation questions. |
 | [customer-research](https://github.com/coreyhaines31/marketingskills/blob/b985a4d730746020a35e0cc5b40b41ce09b296d4/skills/customer-research/SKILL.md) | Use interviews, support conversations or surveys to learn what brought someone to the screen, what they question and how they describe it. |
 | [product-marketing](https://github.com/coreyhaines31/marketingskills/blob/b985a4d730746020a35e0cc5b40b41ce09b296d4/skills/product-marketing/SKILL.md) | Define who an offer is for and what evidence supports its promise. |
 | [copywriting](https://github.com/coreyhaines31/marketingskills/blob/b985a4d730746020a35e0cc5b40b41ce09b296d4/skills/copywriting/SKILL.md) | Write the headline, offer and call to action for a marketing page. |
@@ -188,8 +192,8 @@ The team installation includes the coordinating workflow and 38 specialists. Cod
 | Skill | When the workflow uses it |
 | --- | --- |
 | [interface-design](https://github.com/Dammyjay93/interface-design/blob/2f9be3206855bcb2d1d0af262c8bae25cba6658d/.claude/skills/interface-design/SKILL.md) | Set hierarchy and visual direction for operational screens such as dashboards, settings and admin tools. |
-| [hallmark](https://github.com/Nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark/SKILL.md) | Explore an original visual direction for a new website or page. |
-| [design-taste-frontend](https://github.com/Leonxlnx/taste-skill/blob/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill/SKILL.md) | Direct a company website’s composition, imagery and presentation of the product. |
+| [hallmark](https://github.com/Nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark/SKILL.md) | Inspect a named theme and its preview for each open visual direction. Can also lead a new website design. |
+| [design-taste-frontend](https://github.com/Leonxlnx/taste-skill/blob/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill/SKILL.md) | Study a composition, section or UI example for each open visual direction. Can also lead the design of a company website. |
 | [frontend-app-builder](https://github.com/openai/plugins/blob/981b02c0c44058b595f3b4180002c3ae3c806d40/plugins/build-web-apps/skills/frontend-app-builder/SKILL.md) | Establish a visual target for a new frontend and carry the selected concept into implementation. |
 | [imagegen-frontend-web](https://github.com/Leonxlnx/imagegen-skills/blob/beb16b0d0f4dae9a6f5cb04ea41e97b93a54ab8e/skills/imagegen-frontend-web/SKILL.md) | Create section-by-section visual references for a website. |
 | [imagegen-frontend-mobile](https://github.com/Leonxlnx/imagegen-skills/blob/beb16b0d0f4dae9a6f5cb04ea41e97b93a54ab8e/skills/imagegen-frontend-mobile/SKILL.md) | Explore mobile screen concepts and visual continuity across a flow. |

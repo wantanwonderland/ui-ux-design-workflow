@@ -1,4 +1,4 @@
 interface:
   display_name: "UI/UX Design Workflow"
   short_description: "Design for first impressions and the task users came to do"
-  default_prompt: "Use $ui-ux-design-workflow to trace my user's journey, review the current screen if it exists, and design a first view that shows why this product matters and what to do next."
+  default_prompt: "Use $ui-ux-design-workflow to trace my visitor's task, review the current screen if it exists, and consult all three visual libraries when choosing the first view."
