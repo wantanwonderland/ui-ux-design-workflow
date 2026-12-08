@@ -2,7 +2,7 @@
 
 Use `$ui-ux-design-workflow` to review a user journey, design a wireframe with its rationale, or build an interface from an approved design.
 
-[Workflow diagram](#how-the-workflow-works) · [Skills by stage](#skills-by-stage)
+[Workflow diagram](#how-the-workflow-works) · [Animation choices](#when-codex-uses-animation) · [Design and review choices](#design-build-and-review-choices) · [Skills by stage](#skills-by-stage)
 
 ## Install in Codex
 
@@ -28,28 +28,97 @@ On your next turn, type `$ui-ux-design-workflow` to select it. Try it on a concr
 
 Read the requirements to identify the audience, the task and an observable sign of success. In an existing product, follow the routes, components and handlers in the code to see where each action leads and what the user’s role permits. Exercise the current flow when it runs. For a new product, the brief describes the proposed journey.
 
+Codex chooses specialists for the decision at hand. The workflow handles the competitor comparison itself. Follow the branch for the requested deliverable. Dotted arrows mark optional help.
+
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 24
+    rankSpacing: 32
+    padding: 12
+    wrappingWidth: 220
+---
 flowchart TD
-    accTitle: From a UI/UX request to a verified deliverable
-    accDescr: A review tests the current journey. A fix starts at the first open decision. A new design compares competitors, sets the copy and motion, then delivers a checked wireframe or working build.
-    task["Read the brief<br/>and trace the user task"]
-    task -->|Review| review["Test the current journey<br/>and rank findings"]
-    task -->|New or revised design| compare["Compare competitors<br/>on flow, layout and copy"]
-    task -->|Fix or approved build| fix["Start at the open decision<br/>Fix or build, then retest"]
-    compare --> copy["Choose the message,<br/>action and destination"]
-    copy -->|UI transition| feedback["Define the trigger, states<br/>and reduced motion"]
-    copy -->|Keep it still| wire
-    copy -->|Animated artwork| art["Study a working example<br/>and sketch three frames"]
-    feedback --> wire
-    art --> wire
-    wire["Wireframe the key states"]
-    wire -->|Design only| design["Verify and deliver<br/>wireframe and rationale"]
-    wire -->|Prototype or build| build["Connect controls and test<br/>success and recovery"]
+    accTitle: Skill choices from the brief to the deliverable
+    accDescr: Codex traces the requirements and code. Reviews and focused fixes take short paths. New designs compare competitors, choose copy skills by purpose, and decide whether motion helps before wireframing. Design and build have different checks.
+    task["<b>Trace the task</b><br/>ui-ux-design-workflow<br/><b>Specific UX or stack question</b><br/>ui-ux-pro-max"]
+    task -->|Review| review["<b>Rank findings</b><br/>Flow → better-interface<br/>Diff → interface-review"]
+    task -->|New or revised design| compare["<b>Compare the same task</b><br/>ui-ux-design-workflow<br/>Check competitors’ flow, layout and copy"]
+    task -->|Fix or approved build| fix["<b>Resume at the open decision</b><br/>For a supplied target<br/>build-design<br/>Fix and retest"]
+    compare --> copy["<b>Position an offer</b><br/>product-marketing<br/><b>Write its call to action</b><br/>copywriting<br/><b>In-product instructions</b><br/>better-writing"]
+    copy -.->|As the copy needs it| evidence["<b>Customer evidence</b><br/>customer-research<br/><b>Choice hypothesis</b><br/>marketing-psychology<br/><b>Defined conversion</b><br/>cro"]
+    copy -->|Static feedback is clear| wire
+    copy -->|Movement may help| motion["<b>Evaluate movement</b><br/>find-animation-opportunities<br/>Plan feedback or storyboard art"]
+    motion --> wire
+    wire["<b>Wireframe the key states</b><br/>For a dashboard, pick<br/>interface-design"]
+    wire -->|Design only| design["<b>Broad design review</b><br/>better-interface<br/>Deliver wireframe and rationale"]
+    wire -->|Prototype or build| build["<b>Web UI code</b><br/>web-design-guidelines<br/><b>Keyboard and focus</b><br/>better-accessibility"]
 ```
 
 Before a new or revised wireframe, compare two direct competitors when practical. Look at the same decision in each product. Where does the user start and finish? Where does the action appear, and what do its words promise? For example, if a booking button opens a slot picker, **Choose a time** describes the next step. **Booking confirmed** belongs after the reservation succeeds. Hand over the wireframe with the evidence behind the choices. [Competitor design check](https://github.com/wantanwonderland/ui-ux-design-workflow/blob/main/skills/ui-ux-design-workflow/references/competitor-design-check.md) · [Content decisions](https://github.com/wantanwonderland/ui-ux-design-workflow/blob/main/skills/ui-ux-design-workflow/references/content-decisions.md)
 
-For animated artwork, sketch the opening, middle and final frames and a still equivalent before laying out the screen. For a working build, test the main journey and a recovery path with the relevant keyboard or touch controls. Check interruption and reduced motion when something moves. [Motion decisions](https://github.com/wantanwonderland/ui-ux-design-workflow/blob/main/skills/ui-ux-design-workflow/references/motion-decisions.md) · [Web animation](https://github.com/wantanwonderland/ui-ux-design-workflow/blob/main/skills/ui-ux-design-workflow/references/web-animation.md)
+### When Codex uses animation
+
+Start with what the user needs to notice, understand or control. A slot picker can show the selected time immediately. If a panel opening needs a visual transition, use `better-motion` with the project’s existing CSS or motion library. When the artwork itself explains something, study a working example and storyboard the opening, middle and final frames with a still equivalent **before wireframing**.
+
+```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 24
+    rankSpacing: 32
+    padding: 12
+    wrappingWidth: 220
+---
+flowchart TD
+    accTitle: When to keep the interface still and which animation skills to use
+    accDescr: Use instant feedback when clear. For UI motion, choose one transition or coordinate several elements. For animated artwork, study an example and storyboard three frames before the wireframe, then choose SVG, generative art, Rive or Three.js. GSAP is an option for web playback that needs it.
+    goal["<b>Would motion help the task?</b><br/>find-animation-opportunities"]
+    goal -->|Already clear| still["<b>Keep it still</b><br/>Use text or instant feedback"]
+    goal -->|Show a state change| ui["<b>One transition</b><br/>better-motion<br/><b>Elements move together</b><br/>choreograph<br/><b>Fine-tune an interaction</b><br/>emil-design-eng"]
+    goal -->|Artwork is part of the task| story["<b>Before the wireframe</b><br/>Study a working example<br/>Sketch three frames and a still"]
+    story -->|2D artwork| two["<b>Illustrated shapes</b><br/>svg-animation<br/><b>Generative patterns</b><br/>algorithmic-art<br/><b>Character reacts to input</b><br/>rive"]
+    story -->|Explore in 3D| three["<b>Scene and camera</b><br/>threejs-fundamentals<br/><b>Moving parts or clips</b><br/>threejs-animation<br/><b>Picking or camera controls</b><br/>threejs-interaction"]
+    ui -.->|Overlap or reverse a web sequence| playback
+    two -.->|Coordinate SVG playback| playback
+    playback["<b>Animate with GSAP</b><br/>gsap-core<br/><b>Sequence or reverse</b><br/>gsap-timeline"]
+    playback -.->|Scroll controls progress| scroll["gsap-scrolltrigger"]
+    playback -.->|Effect such as path morphing| plugin["gsap-plugins"]
+```
+
+Carry the trigger, controls and reduced-motion behavior into the wireframe. Choose a runtime during the build. For example, a labeled SVG can use `svg-animation` on its own. Add `gsap-core` and `gsap-timeline` when several parts need coordinated playback, and `gsap-scrolltrigger` if the reader’s scroll position sets progress. Check interruption, reversal and access to the same information with reduced motion. [Motion decisions](https://github.com/wantanwonderland/ui-ux-design-workflow/blob/main/skills/ui-ux-design-workflow/references/motion-decisions.md) · [Web animation](https://github.com/wantanwonderland/ui-ux-design-workflow/blob/main/skills/ui-ux-design-workflow/references/web-animation.md)
+
+### Design, build and review choices
+
+Choose one visual lead for the surface. Add a concept skill when a reference is needed, or use the supplied design as the implementation target. An asterisk (\*) marks a skill supplied by the Codex setup or a connected plugin.
+
+```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 24
+    rankSpacing: 32
+    padding: 12
+    wrappingWidth: 220
+---
+flowchart TD
+    accTitle: Design, implementation and verification skill choices
+    accDescr: Choose one visual lead. Add concept or source-specific skills only as needed. Inspect the render or test the running journey, then select a focused review skill. An asterisk marks skills supplied by the Codex setup.
+    start["<b>What does the wireframe or build need?</b>"]
+    start -->|Choose one visual lead| lead["<b>Operational UI</b><br/>interface-design<br/><b>New website</b><br/>hallmark or<br/>design-taste-frontend<br/><b>Design or refinement</b><br/>impeccable*<br/><b>Fallback</b><br/>frontend-design*"]
+    start -->|Need a visual reference| concept["<b>New web concept</b><br/>frontend-app-builder<br/>with imagegen*<br/><b>Website section</b><br/>imagegen-frontend-web<br/><b>Mobile screen</b><br/>imagegen-frontend-mobile"]
+    start -->|Use a design source| target["<b>Implement an approved target</b><br/>build-design<br/><b>Editable Figma frames</b><br/>figma-use*<br/>+ figma-generate-design*<br/><b>Build from Figma</b><br/>figma-design-to-code*<br/><b>Stitch design tokens</b><br/>design-md"]
+    lead --> check
+    concept --> check
+    target --> check
+    check["<b>Review the whole screen</b><br/>better-interface<br/><b>Test the browser journey</b><br/>playwright-cli*<br/>or playwright-interactive*"]
+    check -->|Visual finding| visual["<b>Grouping and reflow</b><br/>better-layout<br/><b>Text scale and wrapping</b><br/>better-typography<br/><b>Color roles and contrast</b><br/>better-colors"]
+    check -->|Component finding| component["<b>Surfaces and icons</b><br/>better-ui<br/><b>Keyboard and focus</b><br/>better-accessibility<br/><b>Stress-test component states</b><br/>break"]
+    check -->|Code review| code["<b>Web UI guidelines</b><br/>web-design-guidelines<br/><b>Regressions in a change</b><br/>interface-review"]
+```
+
+For a design, inspect the render at its intended sizes and deliver the wireframe with its rationale. For a prototype or build, exercise the primary journey and a relevant recovery state with keyboard or touch. Pick a review skill for the specific finding and retest the affected path.
 
 ## Updates
 
