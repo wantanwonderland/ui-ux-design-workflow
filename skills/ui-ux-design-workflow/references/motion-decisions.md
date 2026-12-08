@@ -1,6 +1,6 @@
 # Motion decisions
 
-Start from a specific moment. What did the person do, what changes, and what might they lose track of? Motion can connect a control to a surface it opens, show that an action took effect, or explain a relationship in a visual story. Consider how often people repeat the action. Describe frequency as an assumption if the product has no usage evidence.
+Start with the chosen message and action. What did the person do, what changes, and what might they lose track of? Motion can connect a control to a surface it opens, show that an action took effect, or explain a relationship in a visual story. Consider how often people repeat the action. Describe frequency as an assumption if the product has no usage evidence.
 
 Use `find-animation-opportunities` when deciding which moments in a flow merit movement. Give it the real task and the before and after states. For each candidate, record the user benefit or a short reason to keep it still. A clear label, visible selection or instant response is often sufficient. When the deliverable is artwork people watch or operate, use the [web animation storyboard and specialist guide](web-animation.md).
 

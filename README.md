@@ -1,6 +1,6 @@
 # UI/UX Design Workflow for Codex
 
-Use this skill to design or review a screen around the task someone needs to complete. It compares competitor flows, layouts and copy before wireframing, and guides animation when it helps explain an action or a change of state.
+Use this skill to design or review a site, app or feature. It reads your requirements and traces the relevant journey in the existing code. For a new project, it starts from your brief. It compares how competitors serve the same audience and task, then uses that evidence to shape the copy, layout and any animation. For a substantial design, you get the wireframe with a short explanation of the choices.
 
 ## Install in Codex
 
@@ -10,7 +10,7 @@ Paste this into a Codex chat on a machine with Node.js and npm. It uses the stan
 
 On your next turn, type `$ui-ux-design-workflow` to select it. Try it on a concrete task.
 
-> Use $ui-ux-design-workflow to review our signup flow. Compare how two competitors explain the first step, then propose the layout and copy for a mobile wireframe.
+> Use $ui-ux-design-workflow to read our signup requirements and trace what happens when a visitor joins today. Design a mobile wireframe and explain the main choices alongside it.
 
 ## Terminal commands
 

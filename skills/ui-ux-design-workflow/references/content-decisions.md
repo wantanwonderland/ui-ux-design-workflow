@@ -4,7 +4,7 @@ Decide what someone needs to know at the moment they choose or act. A short labe
 
 ## Find the evidence
 
-Read the page, its destinations, the project's product brief, existing voice and approved claims. Trace promises about access, pricing, permissions, outcomes or automation to the owning product behavior or approved source. Record which state and audience each claim applies to.
+Start from the project brief, the journey already traced and the decision from any competitor comparison. Read the page, its destinations, the existing voice and approved claims where relevant. Trace promises about access, pricing, permissions, outcomes or automation to the owning product behavior or approved source. In a proposed design, identify what would have to be implemented to fulfill a new promise.
 
 Use `customer-research` when interview notes, support conversations, survey answers or observations are supplied, or research is requested. For an existing evidence set, use its analysis mode. Preserve source identifiers in working notes, capture recurring language in context, and keep contradictory signals visible. A support question establishes what that person asked. An event funnel can locate a drop-off. An explanation for the drop-off remains a hypothesis until corroborated. A fixture or an example can define the test scenario. It supplies no customer endorsement or usage measurement. With product facts alone, proceed with a grounded draft and label any behavioral inference in the handoff.
 

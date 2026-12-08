@@ -1,6 +1,6 @@
 # Competitor design check
 
-Use this check between defining the user's task and drawing the first wireframe or revising an existing one. Reuse a recent comparison when the audience, task and relevant screens still match. A copy correction or implementation of a fixed reference can resume at its existing stage.
+Use the project discovery to select comparable products before drawing or revising a wireframe. Match the audience and the particular part of the product under design. Reuse a recent comparison when the audience, task and relevant screens still match. A copy correction or implementation of a fixed reference can resume at its existing stage.
 
 ## Match the task
 
