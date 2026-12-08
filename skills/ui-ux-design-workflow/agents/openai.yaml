@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI/UX Design Workflow"
+  short_description: "Design and verify interfaces and the words users act on"
+  default_prompt: "Use $ui-ux-design-workflow to compare competitor flows, layouts and copy before wireframing, storyboard any web animation the brief calls for, and verify the experience on the target devices."
