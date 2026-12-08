@@ -1,6 +1,6 @@
 # UI/UX Design Workflow for Codex
 
-Use `$ui-ux-design-workflow` to review a user journey, design a wireframe with its rationale, or build an interface from an approved design.
+Use `$ui-ux-design-workflow` to review a user journey, choose a distinctive first view that serves the visitor, design a wireframe with its rationale, or build from an approved design.
 
 [Workflow diagram](#how-the-workflow-works) · [Animation choices](#when-codex-uses-animation) · [Design and review choices](#design-build-and-review-choices) · [Skills by stage](#skills-by-stage)
 
@@ -28,7 +28,7 @@ On your next turn, type `$ui-ux-design-workflow` to select it. Try it on a concr
 
 Read the requirements to identify the audience, the task and an observable sign of success. In an existing product, follow the routes, components and handlers in the code to see where each action leads and what the user’s role permits. Exercise the current flow when it runs. For a new product, the brief describes the proposed journey.
 
-Codex chooses specialists for the decision at hand. The workflow handles the competitor comparison itself. Follow the branch for the requested deliverable. Dotted arrows mark optional help.
+On a redesign, start with the live first view. Identify something visitors can already recognize and a concrete reason to change it. For a new design, start with the visitor’s situation and the material the project can show. Codex chooses specialists for each decision. Dotted arrows mark optional help.
 
 ```mermaid
 ---
@@ -41,22 +41,26 @@ config:
 ---
 flowchart TD
     accTitle: Skill choices from the brief to the deliverable
-    accDescr: Codex traces the requirements and code. Reviews and focused fixes take short paths. New designs compare competitors, choose copy skills by purpose, and decide whether motion helps before wireframing. Design and build have different checks.
+    accDescr: Reviews and focused fixes take short paths. New designs compare equivalent competitor screens, consider the visitor’s first impression, select copy skills, then decide whether motion helps. Open directions compare rendered compositions with the current screen before rollout.
     task["<b>Trace the task</b><br/>ui-ux-design-workflow<br/><b>Specific UX or stack question</b><br/>ui-ux-pro-max"]
-    task -->|Review| review["<b>Rank findings</b><br/>Flow → better-interface<br/>Diff → interface-review"]
+    task -->|Review| review["<b>Review the live screen</b><br/>Flow and first impression<br/>better-interface<br/>Code diff → interface-review"]
     task -->|New or revised design| compare["<b>Compare the same task</b><br/>ui-ux-design-workflow<br/>Check competitors’ flow, layout and copy"]
     task -->|Fix or approved build| fix["<b>Resume at the open decision</b><br/>For a supplied target<br/>build-design<br/>Fix and retest"]
-    compare --> copy["<b>Position an offer</b><br/>product-marketing<br/><b>Write its call to action</b><br/>copywriting<br/><b>In-product instructions</b><br/>better-writing"]
-    copy -.->|As the copy needs it| evidence["<b>Customer evidence</b><br/>customer-research<br/><b>Choice hypothesis</b><br/>marketing-psychology<br/><b>Defined conversion</b><br/>cro"]
+    compare --> arrival["<b>Take the visitor’s point of view</b><br/>What would they notice first?<br/>Choose evidence they can see"]
+    arrival -.->|Audience evidence| pov["customer-research<br/><b>Attention or trust hypothesis</b><br/>marketing-psychology"]
+    arrival --> copy["<b>Position an offer</b><br/>product-marketing<br/><b>Write its call to action</b><br/>copywriting<br/><b>In-product instructions</b><br/>better-writing"]
+    copy -.->|Defined conversion event| evidence["cro"]
     copy -->|Static feedback is clear| wire
     copy -->|Movement may help| motion["<b>Evaluate movement</b><br/>find-animation-opportunities<br/>Plan feedback or storyboard art"]
     motion --> wire
-    wire["<b>Wireframe the key states</b><br/>For a dashboard, pick<br/>interface-design"]
-    wire -->|Design only| design["<b>Broad design review</b><br/>better-interface<br/>Deliver wireframe and rationale"]
+    wire["<b>Design the key states</b><br/>Open direction? Compare first views<br/>For a dashboard, pick<br/>interface-design"]
+    wire -->|Design only| design["<b>Review at first glance</b><br/>better-interface<br/>Show what earns the change"]
     wire -->|Prototype or build| build["<b>Web UI code</b><br/>web-design-guidelines<br/><b>Keyboard and focus</b><br/>better-accessibility"]
 ```
 
 Before a new or revised wireframe, compare two direct competitors when practical. Look at the same decision in each product. Where does the user start and finish? Where does the action appear, and what do its words promise? For example, if a booking button opens a slot picker, **Choose a time** describes the next step. **Booking confirmed** belongs after the reservation succeeds. Hand over the wireframe with the evidence behind the choices. [Competitor design check](https://github.com/wantanwonderland/ui-ux-design-workflow/blob/main/skills/ui-ux-design-workflow/references/competitor-design-check.md) · [Content decisions](https://github.com/wantanwonderland/ui-ux-design-workflow/blob/main/skills/ui-ux-design-workflow/references/content-decisions.md)
+
+A competitor can show how a page earns attention. The project needs its own answer. For example, a publisher comparing reading apps might see that a competitor leads with a portrait of its author. A local archive might instead lead with a recognizable street photograph from its collection. Both choices can help the visitor decide whether to read on. Use customer evidence when available and label the predicted response. [First impressions and visual direction](https://github.com/wantanwonderland/ui-ux-design-workflow/blob/main/skills/ui-ux-design-workflow/references/first-impressions.md)
 
 ### When Codex uses animation
 
@@ -91,7 +95,7 @@ Carry the trigger, controls and reduced-motion behavior into the wireframe. Choo
 
 ### Design, build and review choices
 
-Choose one visual lead for the surface. Add a concept skill when a reference is needed, or use the supplied design as the implementation target. An asterisk (\*) marks a skill supplied by the Codex setup or a connected plugin.
+Choose one visual lead for the surface. A preference such as “show the product” chooses a subject and leaves room to explore the composition. Use a supplied or approved visual target directly. An asterisk (\*) marks a skill supplied by the Codex setup or a connected plugin.
 
 ```mermaid
 ---
@@ -104,21 +108,22 @@ config:
 ---
 flowchart TD
     accTitle: Design, implementation and verification skill choices
-    accDescr: Choose one visual lead. Add concept or source-specific skills only as needed. Inspect the render or test the running journey, then select a focused review skill. An asterisk marks skills supplied by the Codex setup.
+    accDescr: Choose a visual lead or an approved target. Open visual directions compare two or three renders and production where available. Keep the stronger composition or revise and render again. Review the first view and running journey, then choose a focused specialist.
     start["<b>What does the wireframe or build need?</b>"]
     start -->|Choose one visual lead| lead["<b>Operational UI</b><br/>interface-design<br/><b>New website</b><br/>hallmark or<br/>design-taste-frontend<br/><b>Design or refinement</b><br/>impeccable*<br/><b>Fallback</b><br/>frontend-design*"]
     start -->|Need a visual reference| concept["<b>New web concept</b><br/>frontend-app-builder<br/>with imagegen*<br/><b>Website section</b><br/>imagegen-frontend-web<br/><b>Mobile screen</b><br/>imagegen-frontend-mobile"]
     start -->|Use a design source| target["<b>Implement an approved target</b><br/>build-design<br/><b>Editable Figma frames</b><br/>figma-use*<br/>+ figma-generate-design*<br/><b>Build from Figma</b><br/>figma-design-to-code*<br/><b>Stitch design tokens</b><br/>design-md"]
-    lead --> check
-    concept --> check
+    lead --> options["<b>Open visual direction</b><br/>Compare 2–3 compositions<br/>Same content and action<br/>Include the current screen"]
+    concept --> options
+    options --> check
     target --> check
-    check["<b>Review the whole screen</b><br/>better-interface<br/><b>Test the browser journey</b><br/>playwright-cli*<br/>or playwright-interactive*"]
+    check["<b>Inspect the first view</b><br/>better-interface<br/><b>Test the journey</b><br/>playwright-cli*<br/>or playwright-interactive*"]
     check -->|Visual finding| visual["<b>Grouping and reflow</b><br/>better-layout<br/><b>Text scale and wrapping</b><br/>better-typography<br/><b>Color roles and contrast</b><br/>better-colors"]
     check -->|Component finding| component["<b>Surfaces and icons</b><br/>better-ui<br/><b>Keyboard and focus</b><br/>better-accessibility<br/><b>Stress-test component states</b><br/>break"]
     check -->|Code review| code["<b>Web UI guidelines</b><br/>web-design-guidelines<br/><b>Regressions in a change</b><br/>interface-review"]
 ```
 
-For a design, inspect the render at its intended sizes and deliver the wireframe with its rationale. For a prototype or build, exercise the primary journey and a relevant recovery state with keyboard or touch. Pick a review skill for the specific finding and retest the affected path.
+Before extending a redesign, view the proposed screen beside production at the same desktop and phone widths. What would someone recognize with the logo covered? Can they see the next action? If the proposal loses a useful cue or looks better only because its sample content is richer, revise and render it again or keep the stronger current screen. Hand over the selected view with the reason. For a prototype or build, also exercise the primary journey and a recovery state with keyboard or touch. A design review can predict a response. What customers remember or prefer takes observation.
 
 ## Updates
 
@@ -150,13 +155,13 @@ The team installation includes the coordinating workflow and 38 specialists. Cod
 
 | Skill | When the workflow uses it |
 | --- | --- |
-| [ui-ux-design-workflow](https://github.com/wantanwonderland/ui-ux-design-workflow/blob/main/skills/ui-ux-design-workflow/SKILL.md) | Trace the user’s task, compare competitor screens, and choose the next step for the requested deliverable. |
+| [ui-ux-design-workflow](https://github.com/wantanwonderland/ui-ux-design-workflow/blob/main/skills/ui-ux-design-workflow/SKILL.md) | Trace the task, compare competitor and current screens, and select a first view grounded in the visitor’s situation. |
 | [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/ad81b313fe9708039bde40a286605540bab736e9/.claude/skills/ui-ux-pro-max/SKILL.md) | Resolve a specific UX, responsive layout or implementation question once the product and audience are clear. |
-| [customer-research](https://github.com/coreyhaines31/marketingskills/blob/b985a4d730746020a35e0cc5b40b41ce09b296d4/skills/customer-research/SKILL.md) | Use interviews, support conversations or surveys to identify the words customers use and the questions they ask. |
+| [customer-research](https://github.com/coreyhaines31/marketingskills/blob/b985a4d730746020a35e0cc5b40b41ce09b296d4/skills/customer-research/SKILL.md) | Use interviews, support conversations or surveys to learn what brought someone to the screen, what they question and how they describe it. |
 | [product-marketing](https://github.com/coreyhaines31/marketingskills/blob/b985a4d730746020a35e0cc5b40b41ce09b296d4/skills/product-marketing/SKILL.md) | Define who an offer is for and what evidence supports its promise. |
 | [copywriting](https://github.com/coreyhaines31/marketingskills/blob/b985a4d730746020a35e0cc5b40b41ce09b296d4/skills/copywriting/SKILL.md) | Write the headline, offer and call to action for a marketing page. |
 | [better-writing](https://github.com/jakubkrehel/skills/blob/0a657eaee0c43cbc6ec32ccb92abe9a946c972a6/skills/better-writing/SKILL.md) | Write labels, instructions, empty states and errors that tell people what they can do next. |
-| [marketing-psychology](https://github.com/coreyhaines31/marketingskills/blob/b985a4d730746020a35e0cc5b40b41ce09b296d4/skills/marketing-psychology/SKILL.md) | Form a testable explanation for why a person might hesitate at a particular choice. |
+| [marketing-psychology](https://github.com/coreyhaines31/marketingskills/blob/b985a4d730746020a35e0cc5b40b41ce09b296d4/skills/marketing-psychology/SKILL.md) | Explain what might attract attention, earn trust or cause hesitation at a specific choice, then identify a way to test that interpretation. |
 | [cro](https://github.com/coreyhaines31/marketingskills/blob/b985a4d730746020a35e0cc5b40b41ce09b296d4/skills/cro/SKILL.md) | Evaluate friction around a defined conversion, such as submitting a signup form. |
 
 ### Interaction and animation
