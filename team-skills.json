@@ -1,0 +1,126 @@
+[
+  {
+    "source": "wantanwonderland/ui-ux-design-workflow",
+    "skills": [
+      "ui-ux-design-workflow"
+    ]
+  },
+  {
+    "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/ad81b313fe9708039bde40a286605540bab736e9/.claude/skills/ui-ux-pro-max",
+    "skills": [
+      "ui-ux-pro-max"
+    ]
+  },
+  {
+    "source": "https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark",
+    "skills": [
+      "hallmark"
+    ]
+  },
+  {
+    "source": "https://github.com/Dammyjay93/interface-design/tree/2f9be3206855bcb2d1d0af262c8bae25cba6658d/.claude/skills/interface-design",
+    "skills": [
+      "interface-design"
+    ]
+  },
+  {
+    "source": "https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill",
+    "skills": [
+      "design-taste-frontend"
+    ]
+  },
+  {
+    "source": "https://github.com/Leonxlnx/imagegen-skills/tree/beb16b0d0f4dae9a6f5cb04ea41e97b93a54ab8e/skills",
+    "skills": [
+      "imagegen-frontend-mobile",
+      "imagegen-frontend-web"
+    ]
+  },
+  {
+    "source": "https://github.com/openai/plugins/tree/981b02c0c44058b595f3b4180002c3ae3c806d40/plugins/build-web-apps/skills/frontend-app-builder",
+    "skills": [
+      "frontend-app-builder"
+    ]
+  },
+  {
+    "source": "https://github.com/google-labs-code/stitch-skills/tree/7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a/plugins/stitch-utilities/skills/design-md",
+    "skills": [
+      "design-md"
+    ]
+  },
+  {
+    "source": "https://github.com/jakubkrehel/skills/tree/0a657eaee0c43cbc6ec32ccb92abe9a946c972a6/skills",
+    "skills": [
+      "better-accessibility",
+      "better-colors",
+      "better-interface",
+      "better-layout",
+      "better-motion",
+      "better-typography",
+      "better-ui",
+      "better-writing",
+      "break",
+      "build-design",
+      "interface-review"
+    ]
+  },
+  {
+    "source": "https://github.com/emilkowalski/skills/tree/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills",
+    "skills": [
+      "choreograph",
+      "emil-design-eng",
+      "find-animation-opportunities"
+    ]
+  },
+  {
+    "source": "https://github.com/vercel-labs/agent-skills/tree/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/web-design-guidelines",
+    "skills": [
+      "web-design-guidelines"
+    ]
+  },
+  {
+    "source": "https://github.com/coreyhaines31/marketingskills/tree/b985a4d730746020a35e0cc5b40b41ce09b296d4/skills",
+    "skills": [
+      "copywriting",
+      "cro",
+      "customer-research",
+      "marketing-psychology",
+      "product-marketing"
+    ]
+  },
+  {
+    "source": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills",
+    "skills": [
+      "gsap-core",
+      "gsap-plugins",
+      "gsap-scrolltrigger",
+      "gsap-timeline"
+    ]
+  },
+  {
+    "source": "https://github.com/iart-ai/web-animation-skills/tree/ed3a045192679b24d32090ee7a983871311ababd/skills/svg-animation",
+    "skills": [
+      "svg-animation"
+    ]
+  },
+  {
+    "source": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/algorithmic-art",
+    "skills": [
+      "algorithmic-art"
+    ]
+  },
+  {
+    "source": "https://github.com/rive-app/skills/tree/5f2a8e20c43bb63f470d4cabe259f20eee818f57/skills/rive",
+    "skills": [
+      "rive"
+    ]
+  },
+  {
+    "source": "https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills",
+    "skills": [
+      "threejs-animation",
+      "threejs-fundamentals",
+      "threejs-interaction"
+    ]
+  }
+]
